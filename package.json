@@ -1,0 +1,21 @@
+{
+  "name": "job-connect",
+  "version": "1.0.0",
+  "description": "JobConnect is an online platform where users can search and apply for jobs. Companies can post job vacancies and manage applications",
+  "license": "ISC",
+  "author": "Harini",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.2",
+    "nodemon": "^3.1.14"
+  }
+}
