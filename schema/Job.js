@@ -28,6 +28,10 @@ let jobSchema = mongoose.Schema({
     skills:{
         type:[String],
         required:true
+    },
+    recruiterEmail:{
+        type:String,
+        required:true
     }
 },{timestamps:true})
 

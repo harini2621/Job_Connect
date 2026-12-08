@@ -23,17 +23,23 @@ let userSchema = mongoose.Schema({
         enum:["Job Seeker","Recruiter"]
     },
     education:{
-    type:String,
-    required:[true,"Education is required"]
-},
-skills:{
-    type:[String],
-    required:[true,"Skills are required"]
-},
-experience:{
-    type:String,
-    required:[true,"Experience is required"]
-}
+        type:String,
+        required:function(){
+            return this.role === "Job Seeker";
+        }
+    },
+    skills:{
+        type:[String],
+        required:function(){
+            return this.role === "Job Seeker";
+        }
+    },
+    experience:{
+        type:String,
+        required:function(){
+            return this.role === "Job Seeker";
+        }
+    }
 
 },{timestamps:true})
 
