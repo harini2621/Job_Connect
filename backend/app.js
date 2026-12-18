@@ -9,7 +9,13 @@ const recruiterRoutes = require('./routes/recruiterRoutes');
 const app = express();
 
 // Core middleware
-app.use(cors({ origin: 'http://localhost:5173', credentials: true }));
+app.use(cors({
+    origin: [
+        'http://localhost:5173',
+        'https://job-connect-frontend.onrender.com'
+    ],
+    credentials: true
+}));
 app.use(express.json());
 app.use(helmet());
 
