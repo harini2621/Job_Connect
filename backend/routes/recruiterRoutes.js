@@ -14,7 +14,8 @@ const {
     getProfile,
     updateProfile,
     getApplicantsByStatus,
-    getApplicantById
+    getApplicantById,
+    getAllApplicants
 } = require('../controllers/recruiterController');
 
 router.post('/jobs',                        middleware, recruiterMiddleware, addJob);
@@ -22,6 +23,7 @@ router.get('/jobs',                         middleware, recruiterMiddleware, get
 router.put('/jobs/:id',                     middleware, recruiterMiddleware, updateJobPut);
 router.patch('/jobs/:id',                   middleware, recruiterMiddleware, updateJobPatch);
 router.delete('/jobs/:id',                  middleware, recruiterMiddleware, deleteJob);
+router.get('/all-applicants',               middleware, recruiterMiddleware, getAllApplicants);
 router.get('/applicants/:jobId',            middleware, recruiterMiddleware, getApplicants);
 router.patch('/application/:id/status',     middleware, recruiterMiddleware, updateApplicationStatus);
 router.get('/dashboard',                    middleware, recruiterMiddleware, getDashboard);

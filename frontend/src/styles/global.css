@@ -121,3 +121,126 @@ ul { list-style: none; }
   .container { padding: 0 16px; }
   .btn-lg { padding: 12px 24px; }
 }
+
+/* ── Mobile Responsiveness ── */
+@media (max-width: 900px) {
+  /* Two-col grids → single col */
+  .two-col-grid { grid-template-columns: 1fr !important; }
+}
+
+@media (max-width: 768px) {
+  /* Layout padding */
+  .container { padding: 0 14px; }
+
+  /* Main content area in layouts */
+  div[style*="padding: '28px 24px'"],
+  div[style*='padding: 28px 24px'] { padding: 16px 14px !important; }
+
+  /* Page headings */
+  h1[style*="1.7rem"] { font-size: 1.35rem !important; }
+
+  /* Stat card grids */
+  div[style*="minmax(160px"] { grid-template-columns: repeat(2, 1fr) !important; }
+
+  /* Two-column profile/job-detail grids */
+  div[style*="1fr 320px"],
+  div[style*="1fr 1fr"] { grid-template-columns: 1fr !important; }
+
+  /* Job detail sticky sidebar — remove sticky on mobile */
+  div[style*="position: 'sticky'"],
+  div[style*="position:'sticky'"] { position: static !important; }
+
+  /* Tables → card layout */
+  table { display: block !important; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  thead { display: none !important; }
+  tbody { display: flex !important; flex-direction: column !important; gap: 10px !important; }
+  tr {
+    display: flex !important; flex-direction: column !important;
+    background: #fff; border-radius: 12px !important;
+    border: 1px solid #e5e7eb !important; padding: 12px !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  td {
+    display: flex !important; align-items: center !important;
+    padding: 6px 0 !important; border: none !important;
+    font-size: 0.85rem !important;
+  }
+  td::before {
+    content: attr(data-label);
+    font-weight: 700; font-size: 0.72rem; color: #6b7280;
+    min-width: 90px; text-transform: uppercase; letter-spacing: 0.04em;
+  }
+
+  /* Modals */
+  div[style*="maxWidth: 380"],
+  div[style*="maxWidth: 560"],
+  div[style*="maxWidth: 360"] {
+    max-width: calc(100vw - 32px) !important;
+    margin: 0 16px !important;
+  }
+
+  /* Cards padding */
+  .card { padding: 16px !important; }
+
+  /* Buttons touch-friendly */
+  .btn { min-height: 40px; }
+  .btn-sm { min-height: 36px; padding: 6px 12px !important; }
+
+  /* Filter tabs wrap */
+  div[style*="gap: 8"] > button { font-size: 0.75rem !important; padding: 5px 10px !important; }
+
+  /* Search bar */
+  form[style*="borderRadius: 50"] { max-width: 100% !important; }
+
+  /* Home hero two-col → single col */
+  section div[style*="gridTemplateColumns: '1fr 1fr'"],
+  section div[style*='gridTemplateColumns: "1fr 1fr"'] { grid-template-columns: 1fr !important; }
+
+  /* Hide hero illustration on small screens */
+  section div[style*="minHeight: 340"] { display: none !important; }
+
+  /* Hero text */
+  section h1[style*="clamp"] { font-size: clamp(1.6rem, 6vw, 2.2rem) !important; }
+
+  /* Feature badges wrap */
+  div[style*="gap: 16"][style*="flexWrap: 'wrap'"] { gap: 8px !important; }
+
+  /* AddJob form grid */
+  div[style*="gridTemplateColumns: '1fr 1fr'"] { grid-template-columns: 1fr !important; }
+  div[style*="gridColumn: 'span 2'"],
+  div[style*='gridColumn: "span 2"'] { grid-column: auto !important; }
+
+  /* AllApplicants / ViewApplicants action buttons */
+  div[style*="display: 'flex'"][style*="gap: 6"] { flex-wrap: wrap !important; }
+
+  /* Match ring — smaller on mobile */
+  svg[width="76"] { width: 60px !important; height: 60px !important; }
+
+  /* Toast position */
+  div[style*="top: 24"][style*="right: 24"] {
+    top: 12px !important; right: 12px !important; left: 12px !important;
+    max-width: calc(100vw - 24px) !important;
+  }
+
+  /* Recruiter/Seeker layout main padding */
+  main > div { padding: 16px 14px !important; }
+}
+
+@media (max-width: 480px) {
+  /* Stat cards → 2 per row on very small screens */
+  div[style*="minmax(160px"] { grid-template-columns: repeat(2, 1fr) !important; }
+
+  /* Profile cards stacked */
+  div[style*="gridTemplateColumns: '1fr 1fr'"] { grid-template-columns: 1fr !important; }
+
+  /* Reduce heading sizes */
+  h1 { font-size: 1.3rem !important; }
+  h2 { font-size: 1.1rem !important; }
+
+  /* Login/Register card padding */
+  div[style*="padding: '40px 36px'"],
+  div[style*="padding: '36px 36px 40px'"] { padding: 24px 18px !important; }
+
+  /* CTA banner wrap */
+  div[style*="justifyContent: 'space-between'"][style*="flexWrap: 'wrap'"] { flex-direction: column !important; align-items: flex-start !important; }
+}

@@ -49,7 +49,7 @@ export default function AddJob() {
 
         <div className="card" style={{ maxWidth: 680 }}>
           <form onSubmit={handleSubmit}>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }} className="add-job-grid">
               {fields.map(({ name, label, placeholder }) => (
                 <div key={name} className="form-group" style={{ marginBottom: 0, gridColumn: name === 'skills' ? 'span 2' : 'auto' }}>
                   <label>{label}</label>
@@ -78,6 +78,13 @@ export default function AddJob() {
           </form>
         </div>
       </motion.div>
+
+      <style>{`
+        @media (max-width: 640px) {
+          .add-job-grid { grid-template-columns: 1fr !important; }
+          .add-job-grid > div[style*="span 2"] { grid-column: auto !important; }
+        }
+      `}</style>
     </div>
   )
 }

@@ -60,7 +60,7 @@ export default function JobDetails() {
         <ArrowLeft size={14} /> Back to Jobs
       </motion.button>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 320px', gap: 20, alignItems: 'start' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 320px', gap: 20, alignItems: 'start' }} className="job-detail-grid">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
           <div className="card" style={{ marginBottom: 16 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 16 }}>
@@ -133,6 +133,13 @@ export default function JobDetails() {
           </div>
         </motion.div>
       </div>
+
+      <style>{`
+        @media (max-width: 768px) {
+          .job-detail-grid { grid-template-columns: 1fr !important; }
+          .job-detail-grid > div:last-child > div { position: static !important; }
+        }
+      `}</style>
     </div>
   )
 }

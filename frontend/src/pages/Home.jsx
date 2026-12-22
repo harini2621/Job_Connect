@@ -31,7 +31,7 @@ export default function Home() {
         <div style={{ position: 'absolute', top: -60, right: -60, width: 300, height: 300, borderRadius: '50%', background: '#FFD700', opacity: 0.12, pointerEvents: 'none' }} />
         <div style={{ position: 'absolute', bottom: 0, left: '40%', width: 200, height: 200, borderRadius: '50%', background: '#FFD700', opacity: 0.08, pointerEvents: 'none' }} />
 
-        <div className="container" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 48, alignItems: 'center' }}>
+        <div className="container" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 48, alignItems: 'center' }} className="hero-grid">
           <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: 900, lineHeight: 1.15, marginBottom: 16, color: '#fff' }}>
               Find Your Dream Job<br />with{' '}
@@ -55,7 +55,7 @@ export default function Home() {
             </form>
 
             {/* Feature badges */}
-            <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }} className="hero-features">
               {features.map((f, i) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'rgba(255,255,255,0.07)', borderRadius: 10, padding: '8px 14px' }}>
                   <span style={{ color: '#FFD700' }}>{f.icon}</span>
@@ -163,6 +163,15 @@ export default function Home() {
       </section>
 
       <Footer />
+
+      <style>{`
+        @media (max-width: 768px) {
+          .hero-grid { grid-template-columns: 1fr !important; gap: 24px !important; }
+          .hero-grid > div:last-child { display: none !important; }
+          .hero-features { gap: 8px !important; }
+          .hero-features > div { padding: 6px 10px !important; }
+        }
+      `}</style>
     </div>
   )
 }

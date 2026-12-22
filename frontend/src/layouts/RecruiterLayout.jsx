@@ -159,7 +159,7 @@ export default function RecruiterLayout() {
 
       <main>
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}
-          style={{ padding: '28px 24px', maxWidth: 1100, margin: '0 auto' }}>
+          style={{ padding: '28px 24px', maxWidth: 1100, margin: '0 auto' }} className="layout-main">
           <Outlet />
         </motion.div>
       </main>
@@ -168,6 +168,7 @@ export default function RecruiterLayout() {
         @media (max-width: 768px) {
           .nav-desktop { display: none !important; }
           .mobile-menu-btn { display: flex !important; }
+          .layout-main { padding: 16px 14px !important; }
         }
       `}</style>
     </div>

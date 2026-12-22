@@ -16,6 +16,10 @@ let applicationSchema = mongoose.Schema({
     status:{
         type:String,
         default:"Applied"
+    },
+    resumeSkills:{
+        type:[String],
+        default:[]
     }
 },{timestamps:true})
 let applicationModel = mongoose.model("Applications",applicationSchema);

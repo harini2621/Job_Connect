@@ -49,7 +49,7 @@ export default function RecruiterProfile() {
         <p style={{ color: 'var(--text-muted)' }}>Your recruiter account details</p>
       </motion.div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, alignItems: 'start' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, alignItems: 'start' }} className="profile-grid">
 
         {/* LEFT CARD — Edit Form */}
         <motion.div initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.45 }}
@@ -181,7 +181,7 @@ export default function RecruiterProfile() {
 
       <style>{`
         @media (max-width: 768px) {
-          div[style*="gridTemplateColumns"] { grid-template-columns: 1fr !important; }
+          .profile-grid { grid-template-columns: 1fr !important; }
         }
       `}</style>
     </div>

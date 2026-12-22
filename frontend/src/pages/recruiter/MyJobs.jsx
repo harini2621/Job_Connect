@@ -66,7 +66,7 @@ export default function MyJobs() {
         </motion.div>
       ) : (
         <>
-          <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
+          <div className="card responsive-table-card" style={{ padding: 0, overflow: 'hidden' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
                 <tr style={{ background: '#f9f9f9', borderBottom: '1px solid #e5e7eb' }}>
@@ -142,6 +142,14 @@ export default function MyJobs() {
           </AnimatePresence>
         </>
       )}
+
+      <style>{`
+        @media (max-width: 640px) {
+          .responsive-table-card table { font-size: 0.8rem; }
+          .responsive-table-card th:nth-child(2),
+          .responsive-table-card td:nth-child(2) { display: none; }
+        }
+      `}</style>
     </div>
   )
 }

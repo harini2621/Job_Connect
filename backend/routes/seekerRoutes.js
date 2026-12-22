@@ -14,7 +14,9 @@ const {
     getDashboard,
     saveJob,
     getSavedJobs,
-    deleteSavedJob
+    deleteSavedJob,
+    getRecommendedJobs,
+    withdrawApplication
 } = require('../controllers/seekerController');
 
 router.get('/profile/:email',       middleware, seekerMiddleware, getProfile);
@@ -24,9 +26,11 @@ router.put('/profile',              middleware, seekerMiddleware, updateProfileP
 router.patch('/profile',            middleware, seekerMiddleware, updateProfilePatch);
 router.post('/apply/:jobId',        middleware, seekerMiddleware, upload.single('resume'), applyJob);
 router.get('/applications/:email',  middleware, seekerMiddleware, getApplications);
+router.delete('/applications/:id',  middleware, seekerMiddleware, withdrawApplication);
 router.get('/dashboard/:email',     middleware, seekerMiddleware, getDashboard);
 router.post('/save-job/:jobId',     middleware, seekerMiddleware, saveJob);
 router.get('/saved-jobs/:email',    middleware, seekerMiddleware, getSavedJobs);
 router.delete('/saved-jobs/:id',    middleware, seekerMiddleware, deleteSavedJob);
+router.get('/recommendations',      middleware, seekerMiddleware, getRecommendedJobs);
 
 module.exports = router;

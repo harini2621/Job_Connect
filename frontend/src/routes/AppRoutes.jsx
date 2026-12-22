@@ -16,6 +16,7 @@ import MyJobs from '../pages/recruiter/MyJobs'
 import AddJob from '../pages/recruiter/AddJob'
 import ViewApplicants from '../pages/recruiter/ViewApplicants'
 import RecruiterProfile from '../pages/recruiter/RecruiterProfile'
+import AllApplicants from '../pages/recruiter/AllApplicants'
 
 // Guard that renders <Outlet /> so nested routes work correctly
 function RequireAuth({ role }) {
@@ -56,6 +57,7 @@ export default function AppRoutes() {
           <Route path="jobs" element={<MyJobs />} />
           <Route path="jobs/add" element={<AddJob />} />
           <Route path="applicants/:jobId" element={<ViewApplicants />} />
+          <Route path="all-applicants" element={<AllApplicants />} />
           <Route path="profile" element={<RecruiterProfile />} />
         </Route>
       </Route>
